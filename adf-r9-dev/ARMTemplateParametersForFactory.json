@@ -16,6 +16,9 @@
 		},
 		"AzurePostgreSql1_properties_typeProperties_username": {
 			"value": "dev_user"
+		},
+		"default_properties_gp_schema_value": {
+			"value": "dev_schema"
 		}
 	}
 }

@@ -11,6 +11,10 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'AzurePostgreSql1'"
 		},
+		"default_properties_gp_schema_value": {
+			"type": "string",
+			"defaultValue": "dev_schema"
+		},
 		"AzurePostgreSql1_properties_typeProperties_server": {
 			"type": "string",
 			"defaultValue": "db-r9-postgres.postgres.database.azure.com"
@@ -28,6 +32,18 @@
 		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
 	},
 	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/default')]",
+			"type": "Microsoft.DataFactory/factories/globalparameters",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"gp_schema": {
+					"type": "string",
+					"value": "[parameters('default_properties_gp_schema_value')]"
+				}
+			},
+			"dependsOn": []
+		},
 		{
 			"name": "[concat(parameters('factoryName'), '/AzurePostgreSql1')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
@@ -107,7 +123,10 @@
 						"typeProperties": {
 							"source": {
 								"type": "AzurePostgreSqlSource",
-								"query": "select 'a' as col_a, 'a' as col_b, 'a' as col_c;",
+								"query": {
+									"value": "select 'a' as col_a, to_char(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS') as col_b, '@{pipeline().globalParameters.gp_schema}' as col_c;",
+									"type": "Expression"
+								},
 								"partitionOption": "None",
 								"queryTimeout": "02:00:00"
 							},
