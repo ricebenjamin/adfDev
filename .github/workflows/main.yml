@@ -21,9 +21,9 @@ jobs:
       with:
         # Paste output of az ad sp create-for-rbac as value of secret variable: AZURE_CREDENTIALS
         auth-type: IDENTITY
-        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-        client-id: ${{ secrets.AZURE_CLIENT_ID }}
-        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+        tenant-id: 722666aa-692d-4c09-b8ff-22da59caeec5
+        client-id: adb122fb-a839-4036-8f86-f94ab7f528f2
+        subscription-id: 0cfa4874-c4eb-40f9-a127-2b37c32121d6
     
     - name: Deploy Azure Resource Manager (ARM) Template
       uses: Azure/arm-deploy@v1.0.6
