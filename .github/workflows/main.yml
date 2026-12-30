@@ -23,7 +23,7 @@ jobs:
         creds: ${{ secrets.AZURE_CREDENTIALS }}
     
     - name: Deploy Azure Resource Manager (ARM) Template
-      uses: Azure/arm-deploy@v1.0.6
+      uses: Azure/arm-deploy@v2
       with:
         # Provide the scope of the deployment. Valid values are: 'resourcegroup', 'managementgroup', 'subscription'
         scope: 'resourcegroup'
@@ -32,8 +32,8 @@ jobs:
         # Specify the path to the ADF ARM template. In this scenario, the workflow is in the same branch,
         # hence we only add the folder and arm template name to the path
         template: ./adf-r9-dev/ARMTemplateForFactory.json
+        parameters: ./deployParams.json
         # Incremental (only add resources to resource group) or Complete (remove extra resources from resource group) or Validate (on
         deploymentMode: Incremental
         # Supply deployment parameter values. In this simple scenario,
         # I am only passing the name of the target ADF to which this is being deployed
-        parameters: factoryName=adf-r9-qa
