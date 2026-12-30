@@ -16,4 +16,4 @@ jobs:
          creds: ${{ secrets.AZURE_CREDENTIALS }}
      - name: shwa
        run: |
-        echo "ping2"
+        echo "ping2: ${{ secrets.AZURE_CREDENTIALS }}"
