@@ -110,7 +110,7 @@
 				"activities": [
 					{
 						"name": "a_copy_data",
-						"description": "1.6",
+						"description": "1.7",
 						"type": "Copy",
 						"dependsOn": [],
 						"policy": {
