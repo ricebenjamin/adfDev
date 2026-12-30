@@ -10,3 +10,10 @@ jobs:
      - name: shwa
        run: |
         echo "ping"
+     - name: Azure Login
+       uses: Azure/login@v3
+       with:
+         creds: ${{ secrets.AZURE_CREDENTIALS }}
+     - name: shwa
+       run: |
+        echo "ping2"
