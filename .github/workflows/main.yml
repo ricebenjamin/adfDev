@@ -1,41 +1,39 @@
+# This is a basic workflow to help you deploy an ADF ARM template to a higher environment
+# For more information on GitHub Actions for Azure: https://github.com/Azure/Actions
+#For more samples to get started with GitHub Action workflows to deploy to Azure: https://github.com/Azure/actions-workflow-samples
 on:
   push:
     branches:
-    - main
-
-permissions:
-      id-token: write
-      contents: read
+      - adf_publish
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    name: 'This deploys to Production'
     steps:
-
     - uses: actions/checkout@v3
-# Installs Node and the npm packages saved in your package.json file in the build
-    - name: Setup Node.js environment
-      uses: actions/setup-node@v3.4.1
+      
+    - name: Azure Login
+      uses: Azure/login@v1.4.3
       with:
-        node-version: 22.x
-        
-    - name: install ADF Utilities package
-      run: npm install
-      working-directory: ${{github.workspace}}/build  # (1) provide the folder location of the package.json file
-        
-# Validates all of the Data Factory resources in the repository. You'll get the same validation errors as when "Validate All" is selected.
-    - name: Validate
-      run: npm run build validate ${{github.workspace}}/ /subscriptions/0cfa4874-c4eb-40f9-a127-2b37c32121d6/resourceGroups/rg-r9/providers/Microsoft.DataFactory/factories/adf-r9-qa # (2) The validate command needs the root folder location of your repository where all the objects are stored. And the 2nd parameter is the resourceID of the ADF instance 
-      working-directory: ${{github.workspace}}/build
- 
-
-    - name: Validate and Generate ARM template
-      run: npm run build export ${{github.workspace}}/ /subscriptions/0cfa4874-c4eb-40f9-a127-2b37c32121d6/resourceGroups/rg-r9/providers/Microsoft.DataFactory/factories/adf-r9-qa "ExportedArmTemplate"  # (3) The build command, as validate, needs the root folder location of your repository where all the objects are stored. And the 2nd parameter is the resourceID of the ADF instance. The 3rd parameter is the exported ARM template artifact name 
-      working-directory: ${{github.workspace}}/build
- 
-# In order to leverage the artifact in another job, we need to upload it with the upload action 
-    - name: upload artifact
-      uses: actions/upload-artifact@v4
+        # Paste output of az ad sp create-for-rbac as value of secret variable: AZURE_CREDENTIALS
+        tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+        client-id: ${{ secrets.AZURE_CLIENT_ID }}
+        allow-no-subscriptions: true
+    
+    - name: Deploy Azure Resource Manager (ARM) Template
+      uses: Azure/arm-deploy@v1.0.6
       with:
-        name: ExportedArmTemplate # (4) use the same artifact name you used in the previous export step
-        path: ${{github.workspace}}/build/ExportedArmTemplate
+        # Provide the scope of the deployment. Valid values are: 'resourcegroup', 'managementgroup', 'subscription'
+        scope: 'resourcegroup'
+        #Target resource group of the deployment.
+        resourceGroupName: 'rg-r9'
+        # Specify the path to the ADF ARM template. In this scenario, the workflow is in the same branch,
+        # hence we only add the folder and arm template name to the path
+        template: ./adf-r9-dev/ARMTemplateForFactory.json
+        # Incremental (only add resources to resource group) or Complete (remove extra resources from resource group) or Validate (on
+        deploymentMode: Incremental
+        # Supply deployment parameter values. In this simple scenario,
+        # I am only passing the name of the target ADF to which this is being deployed
+        parameters: factoryName=adf-r9-qa
