@@ -220,7 +220,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"annotations": [],
-				"lastPublishTime": "2026-12-16T23:29:51Z"
+				"lastPublishTime": "2026-12-17T01:01:18Z"
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/AzurePostgreSqlTable1')]"
@@ -344,7 +344,7 @@
 					"elapsedTimeMetric": {}
 				},
 				"annotations": [],
-				"lastPublishTime": "2026-12-16T23:29:51Z"
+				"lastPublishTime": "2026-12-21T18:57:53Z"
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/datasets/AzurePostgreSqlTable1')]"
