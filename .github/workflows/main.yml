@@ -18,6 +18,7 @@ jobs:
       uses: Azure/login@v2
       with:
         # Paste output of az ad sp create-for-rbac as value of secret variable: AZURE_CREDENTIALS
+        auth-type: IDENTITY
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         client-id: ${{ secrets.AZURE_CLIENT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
