@@ -1,0 +1,12 @@
+name: testing
+
+on:
+  workflow_dispatch:
+
+jobs:
+  do-stuff:
+    runs-on: ubuntu-latest
+    steps:
+     - name: shwa
+       run: |
+        echo "ping"
