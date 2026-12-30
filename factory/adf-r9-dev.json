@@ -1,0 +1,22 @@
+{
+	"name": "adf-r9-dev",
+	"properties": {
+		"globalParameters": {
+			"gp_schema": {
+				"type": "string",
+				"value": "dev_schema"
+			}
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "75c835fb-2342-4108-87bb-ea3a782fe9a1",
+		"tenantId": "722666aa-692d-4c09-b8ff-22da59caeec5"
+	}
+}
