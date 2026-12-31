@@ -14,6 +14,15 @@ jobs:
        uses: Azure/login@v3
        with:
          creds: ${{ secrets.AZURE_CREDENTIALS }}
-     - name: shwa
+     - name: shwa2
        run: |
         echo "ping2: ${{ secrets.AZURE_CREDENTIALS }}"
+     - name: get key
+       id: getKey
+       uses: Azure/get-keyvault-secrets@v1
+       with:
+         keyvault: "kv-r9"
+         secrets: "super-secret"
+     - name: shwa3
+       run: |
+        echo "ping3: ${{ steps.getKey.outputs.super-secret }}"
