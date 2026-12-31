@@ -26,3 +26,10 @@ jobs:
      - name: shwa3
        run: |
         echo "ping3: ${{ steps.getKey.outputs.super-secret }}"
+     - name: Azure Login 2
+       uses: Azure/login@v3
+       with:
+         creds: '{"clientId":"d96466d4-4856-4f06-916a-96f3ccf3ede5","clientSecret":"${{ steps.getKey.outputs.super-secret }}","subscriptionId":"0cfa4874-c4eb-40f9-a127-2b37c32121d6","tenantId":"722666aa-692d-4c09-b8ff-22da59caeec5"}'
+     - name: shwa4
+       run: |
+        echo "ping4: connected"
