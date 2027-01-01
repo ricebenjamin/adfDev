@@ -40,7 +40,7 @@
                 "activities": [
                     {
                         "name": "a_copy_data",
-                        "description": "ZZZ k",
+                        "description": "ZZZ l",
                         "type": "Copy",
                         "dependsOn": [],
                         "policy": {
