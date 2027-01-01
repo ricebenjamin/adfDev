@@ -6,6 +6,9 @@ on:
       - build/**
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   # Update these to match your source/dev Data Factory details and repo structure
   ADF_ROOT_FOLDER: ${{ github.workspace }}/adf
