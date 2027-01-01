@@ -37,8 +37,8 @@ jobs:
 
       - name: Commit ArmTemplate to Repo
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "todo+github-actions[bot]@https://github.com"
+          # git config user.name "github-actions[bot]"
+          # git config user.email "todo+github-actions[bot]@https://github.com"
           git add ./build/ArmTemplate/
           git commit -m "[Bot] Added Action generated ARM Template to Build Folder"
           git push
