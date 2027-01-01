@@ -46,8 +46,31 @@ jobs:
           git commit -m "[Bot] Added Action generated ARM Template to Build Folder"
           git push
 
+      # Uploads the ARM template for future download from Github
       # - name: Upload ARM Template Artifact
       #   uses: actions/upload-artifact@v4
       #   with:
       #     name: ExportedArmTemplate
       #     path: ./build/ArmTemplate
+      
+      - name: Azure Login
+        uses: Azure/login@v3
+        with:
+          # Paste output of az ad sp create-for-rbac as value of secret variable: AZURE_CREDENTIALS
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      
+      - name: Deploy Azure Resource Manager (ARM) Template
+        uses: Azure/arm-deploy@v2
+        with:
+          # Provide the scope of the deployment. Valid values are: 'resourcegroup', 'managementgroup', 'subscription'
+          scope: 'resourcegroup'
+          #Target resource group of the deployment.
+          resourceGroupName: 'rg-r9'
+          # Specify the path to the ADF ARM template. In this scenario, the workflow is in the same branch,
+          # hence we only add the folder and arm template name to the path
+          template: ./build/ArmTemplate/ARMTemplateForFactory.json
+          parameters: ./deployParams.json
+          # Incremental (only add resources to resource group) or Complete (remove extra resources from resource group) or Validate (on
+          deploymentMode: Incremental
+          # Supply deployment parameter values. In this simple scenario,
+          # I am only passing the name of the target ADF to which this is being deployed
