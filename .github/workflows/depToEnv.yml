@@ -6,7 +6,7 @@ on:
 
 env:
   # Update these to match your source/dev Data Factory details and repo structure
-  ADF_ROOT_FOLDER: ${{ github.workspace }}
+  ADF_ROOT_FOLDER: ${{ github.workspace }}/adf
   ADF_RESOURCE_ID: /subscriptions/0cfa4874-c4eb-40f9-a127-2b37c32121d6/resourceGroups/rg-r9/providers/Microsoft.DataFactory/factories/adf-r9-dev
 
 jobs:
