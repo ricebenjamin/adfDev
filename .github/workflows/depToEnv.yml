@@ -1,0 +1,42 @@
+on:
+  push:
+    branches:
+      - feature/buildFromBranch
+  workflow_dispatch:
+
+env:
+
+env:
+  # Update these to match your source/dev Data Factory details and repo structure
+  ADF_ROOT_FOLDER: ${{ github.workspace }}
+  ADF_RESOURCE_ID: /subscriptions/0cfa4874-c4eb-40f9-a127-2b37c32121d6/resourceGroups/rg-r9/providers/Microsoft.DataFactory/factories/adf-r9-dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install ADF Utilities
+        working-directory: ./build
+        run: npm install
+
+      - name: Validate ADF Resources
+        working-directory: ./build
+        run: npm run build validate "${{ env.ADF_ROOT_FOLDER }}" "${{ env.ADF_RESOURCE_ID }}"
+
+      - name: Generate ARM Template
+        working-directory: ./build
+        run: npm run build export "${{ env.ADF_ROOT_FOLDER }}" "${{ env.ADF_RESOURCE_ID }}" "ArmTemplate"
+
+      - name: Upload ARM Template Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExportedArmTemplate
+          path: ./build/ArmTemplate
