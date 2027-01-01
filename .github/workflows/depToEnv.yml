@@ -2,6 +2,8 @@ on:
   push:
     branches:
       - feature/buildFromBranch
+    paths-ignore:
+      - build/**
   workflow_dispatch:
 
 env:
@@ -33,8 +35,16 @@ jobs:
         working-directory: ./build
         run: npm run build export "${{ env.ADF_ROOT_FOLDER }}" "${{ env.ADF_RESOURCE_ID }}" "ArmTemplate"
 
-      - name: Upload ARM Template Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ExportedArmTemplate
-          path: ./build/ArmTemplate
+      - name: Commit ArmTemplate to Repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "todo+github-actions[bot]@https://github.com"
+          git add ArmTemplate.json
+          git commit -m "[Bot] Added Action generated ARM Template to Build Folder"
+          git push
+
+      # - name: Upload ARM Template Artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: ExportedArmTemplate
+      #     path: ./build/ArmTemplate
