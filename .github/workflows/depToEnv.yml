@@ -33,7 +33,7 @@ jobs:
 
       - name: Generate ARM Template
         working-directory: ./build
-        run: npm run build export "${{ env.ADF_ROOT_FOLDER }}" "${{ env.ADF_RESOURCE_ID }}" "ArmTemplate"
+        run: npm run build export "${{ env.ADF_ROOT_FOLDER }}" "${{ env.ADF_RESOURCE_ID }}" "${{ github.workspace }}/ArmTemplate"
 
       - name: Commit ArmTemplate to Repo
         run: |
